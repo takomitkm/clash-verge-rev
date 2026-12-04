@@ -69,6 +69,11 @@ jobs:
         working-directory: ./src-tauri
         run: cargo test --all-features --target ${{ matrix.target }}
 
+      - name: Run Linux web-process tests
+        if: matrix.os == 'ubuntu-22.04'
+        working-directory: ./src-tauri
+        run: cargo test --all-features --target ${{ matrix.target }} --lib utils::web_process
+
       - name: Run Logging Check
         working-directory: ./src-tauri
         shell: bash
