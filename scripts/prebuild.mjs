@@ -586,8 +586,7 @@ async function resolveServiceBundle() {
   const cargoManifest = [
     await fsp.readFile(path.join(cwd, 'Cargo.toml'), 'utf8'),
     await fsp.readFile(path.join(cwd, 'src-tauri', 'Cargo.toml'), 'utf8'),
-  ].join('
-')
+  ].join('\n')
   const serviceDependency = cargoManifest
     .split(/\r?\n/)
     .find((line) => line.trimStart().startsWith('clash_verge_service_ipc ='))
