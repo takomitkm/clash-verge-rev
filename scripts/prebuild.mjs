@@ -581,10 +581,13 @@ async function resolveServiceBundle() {
     }
   })
 
-  const cargoManifest = await fsp.readFile(
-    path.join(cwd, 'src-tauri', 'Cargo.toml'),
-    'utf8',
-  )
+  // A workspace member may inherit the dependency (`workspace = true`) and
+  // declare the version in the root manifest instead of src-tauri's.
+  const cargoManifest = [
+    await fsp.readFile(path.join(cwd, 'Cargo.toml'), 'utf8'),
+    await fsp.readFile(path.join(cwd, 'src-tauri', 'Cargo.toml'), 'utf8'),
+  ].join('
+')
   const serviceDependency = cargoManifest
     .split(/\r?\n/)
     .find((line) => line.trimStart().startsWith('clash_verge_service_ipc ='))
